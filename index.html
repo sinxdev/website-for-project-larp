@@ -42,7 +42,25 @@ nav {
     border-bottom: 1px solid #25445c;
     z-index: 100;
 }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00e5ff;
+    text-shadow: 0 0 12px #00e5ff;
+}
 
 .logo {
     font-size: 27px;
@@ -426,7 +444,11 @@ footer p {
     .hero h1 {
         letter-spacing: -3px;
     }
-} 
+}
+  section {
+    scroll-margin-top: 90px;
+}
+  
 </style>
 </head>
 
@@ -434,9 +456,18 @@ footer p {
 
 <nav>
     <div class="logo">PROJECT <span>LARP</span></div>
+
+    <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#news">NEWS</a>
+        <a href="#features">FEATURES</a>
+        <a href="#shop">SHOP</a>
+        <a href="#donate">DONATE</a>
+        <a href="https://discord.gg/HjuVg7k3f" target="_blank">DISCORD</a>
+    </div>
 </nav>
 
-<div class="hero">
+<div class="hero" id="home">
     <div class="hero-content">
         <h1>PROJECT <span>LARP</span></h1>
         <div class="glow"></div>
