@@ -571,12 +571,216 @@ footer p {
     Prices are subject to change. For locker suggestions, open a ticket in our support server.
   </p>
 </section>
+ 
 <section class="shop-banner" id="shop">
-  <div class="eyebrow">THE WINTER SEASON IS HERE</div>
-  <h2>READY TO DROP IN?</h2>
-  <p>THE PROJECT LARP EXPERIENCE IS JUST GETTING STARTED.</p>
-  <a href="#home" class="btn">BACK TO TOP</a>
+  <div class="larp-shop">
+    <div class="shop-top">
+      <div>
+        <span class="shop-kicker">PROJECT LARP PRESENTS</span>
+        <h1>ITEM SHOP</h1>
+        <p>Featured and daily cosmetics</p>
+      </div>
+      <div class="shop-refresh">TEMPORARY SHOP</div>
+    </div>
+
+    <h2>FEATURED OUTFITS</h2>
+    <div class="larp-items" id="larp-skins"></div>
+
+    <h2>PICKAXES</h2>
+    <div class="larp-items" id="larp-pickaxes"></div>
+
+    <h2>GLIDERS</h2>
+    <div class="larp-items" id="larp-gliders"></div>
+
+    <p class="shop-note">
+      Temporary cosmetic showcase. Purchases are not enabled.
+    </p>
+  </div>
 </section>
+
+<style>
+.larp-shop {
+  padding: 65px 7%;
+  background: linear-gradient(180deg,#071525,#102b46);
+  color: white;
+}
+
+.shop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 45px;
+}
+
+.shop-kicker {
+  color: #65caff;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.shop-top h1 {
+  font-size: clamp(38px,6vw,65px);
+  margin: 10px 0;
+  font-weight: 1000;
+}
+
+.shop-refresh {
+  background: #168bd4;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.larp-shop h2 {
+  font-size: 25px;
+  margin: 40px 0 20px;
+}
+
+.larp-items {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+
+.larp-item {
+  background: #142d47;
+  border: 1px solid #345b7d;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.larp-item:hover {
+  transform: translateY(-6px);
+  border-color: #65caff;
+}
+
+.larp-art {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg,#28658b,#101e35);
+  padding: 12px;
+}
+
+.larp-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.larp-info {
+  padding: 15px;
+}
+
+.larp-info small {
+  color: #9bc9e8;
+  text-transform: uppercase;
+}
+
+.larp-info h3 {
+  font-size: 17px;
+  margin: 8px 0 12px;
+}
+
+.larp-price {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 900;
+  color: white;
+}
+
+.shop-note {
+  text-align: center;
+  color: #9bbbd2;
+  margin-top: 45px;
+}
+
+@media(max-width:850px) {
+  .larp-items { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:500px) {
+  .larp-items { grid-template-columns: 1fr; }
+}
+</style>
+
+<script>
+const larpCosmetics = [
+  {name:"MrBeast",type:"skins",price:1200},
+  {name:"Ghoul Trooper",type:"skins",price:1500},
+  {name:"Polo Prodigy",type:"skins",price:1500},
+  {name:"Travis Scott",type:"skins",price:1500},
+
+  {name:"Axe of Champions 2.0",type:"pickaxes",price:1200},
+  {name:"Candy Axe",type:"pickaxes",price:1500},
+  {name:"Axe of Champions",type:"pickaxes",price:1200},
+  {name:"Ice Breaker",type:"pickaxes",price:500},
+
+  {name:"Mako",type:"gliders",price:500},
+  {name:"Royale Air",type:"gliders",price:500},
+  {name:"Get Down",type:"gliders",price:800}
+];
+
+async function loadLarpShop() {
+  for (const item of larpCosmetics) {
+    const card = document.createElement("div");
+    card.className = "larp-item";
+    card.innerHTML = `
+      <div class="larp-art">
+        <span>LOADING COSMETIC...</span>
+      </div>
+      <div class="larp-info">
+        <small>${item.type}</small>
+        <h3>${item.name}</h3>
+        <div class="larp-price">◈ ${item.price.toLocaleString()} V-Bucks</div>
+      </div>
+    `;
+
+    document.getElementById("larp-" + item.type).appendChild(card);
+
+    try {
+      const url = "https://prod.fn-api.cc/v1/cosmetics?name=" +
+        encodeURIComponent(item.name) + "&limit=10";
+
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("API unavailable");
+
+      const result = await response.json();
+      const items = Array.isArray(result)
+        ? result
+        : (result.data || []);
+
+      const match = items.find(c =>
+        c.name?.toLowerCase() === item.name.toLowerCase()
+      ) || items[0];
+
+      const image =
+        match?.images?.icon ||
+        match?.images?.featured ||
+        match?.icon;
+
+      if (!image) throw new Error("Artwork unavailable");
+
+      const art = card.querySelector(".larp-art");
+      art.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = item.name;
+      art.appendChild(img);
+    } catch (error) {
+      card.querySelector(".larp-art").innerHTML =
+        "<span>ARTWORK UNAVAILABLE</span>";
+    }
+  }
+}
+
+loadLarpShop();
+</script>
+
 
 <footer>
   <div class="logo">PROJECT <span>LARP</span></div>
