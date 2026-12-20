@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROJECT LARP</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>PROJECT LARP | Winter Mythic</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -14,107 +15,108 @@
   box-sizing: border-box;
 }
 
-body {
-  background: #090a10;
-  color: white;
-  font-family: Inter, sans-serif;
+html {
+  scroll-behavior: smooth;
 }
 
-html { scroll-behavior: smooth; }
+body {
+  background: #080d1b;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
 
 nav {
-  height: 85px;
+  height: 78px;
+  width: 100%;
+  padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8%;
-  background: rgba(8,9,15,.95);
-  border-bottom: 1px solid #252631;
+  background: rgba(5, 10, 24, .92);
+  border-bottom: 1px solid rgba(130, 190, 255, .2);
   position: absolute;
-  width: 100%;
+  top: 0;
   z-index: 10;
 }
 
 .logo {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 38px;
+  font-size: 30px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
-.logo span { color: #7560ff; }
+.logo span {
+  color: #80d9ff;
+}
 
 .links {
   display: flex;
-  gap: 35px;
+  gap: 32px;
 }
 
 .links a {
-  color: #b9bac7;
+  color: #c7d5e8;
   text-decoration: none;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.links a:hover { color: white; }
-
-.download {
-  background: #6853f5;
-  color: white;
-  border: 0;
-  padding: 15px 25px;
-  font-weight: 800;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
+  letter-spacing: 2px;
   transition: .2s;
 }
 
-.download:hover {
-  background: #8878ff;
-  transform: translateY(-2px);
+.links a:hover {
+  color: #80d9ff;
 }
 
 .hero {
-  min-height: 750px;
+  min-height: 760px;
   display: flex;
   align-items: center;
-  padding: 140px 10% 80px;
+  padding: 150px 10% 90px;
+  position: relative;
+  overflow: hidden;
   background:
-  linear-gradient(90deg, rgba(5,6,13,.95), rgba(5,6,13,.35)),
-  linear-gradient(0deg, #090a10, transparent 35%),
-  url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2200&q=85');
+    linear-gradient(90deg, rgba(5, 10, 25, .95), rgba(5, 10, 25, .35)),
+    linear-gradient(0deg, #080d1b, transparent 45%),
+    url('https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=2200&q=85');
   background-size: cover;
   background-position: center;
 }
 
-.hero-content { max-width: 650px; }
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 2;
+}
 
 .eyebrow {
-  color: #9484ff;
+  color: #80d9ff;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 5px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
-h1 {
+.hero h1 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(85px, 12vw, 150px);
+  font-size: clamp(75px, 12vw, 145px);
   line-height: .82;
   font-weight: 900;
   letter-spacing: -3px;
 }
 
-h1 span { color: #7864ff; }
+.hero h1 span {
+  color: #80d9ff;
+  text-shadow: 0 0 35px rgba(100, 200, 255, .3);
+}
 
 .hero p {
-  color: #b8b8c5;
+  color: #d0dced;
+  font-size: 15px;
   line-height: 1.8;
   max-width: 480px;
   margin: 30px 0;
-  font-size: 15px;
 }
 
 .buttons {
@@ -123,78 +125,133 @@ h1 span { color: #7864ff; }
   flex-wrap: wrap;
 }
 
-.secondary {
-  border: 1px solid #777786;
-  padding: 15px 25px;
-  color: white;
+.btn {
+  display: inline-block;
+  padding: 16px 28px;
+  background: linear-gradient(135deg, #8ee4ff, #4d9bdb);
+  color: #071323;
   text-decoration: none;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
+  letter-spacing: 2px;
+  border-radius: 3px;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+.btn.secondary {
+  color: white;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.3);
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(3px 3px at 40px 60px, white 50%, transparent),
+    radial-gradient(2px 2px at 130px 160px, white 50%, transparent),
+    radial-gradient(3px 3px at 250px 250px, white 50%, transparent),
+    radial-gradient(2px 2px at 350px 100px, white 50%, transparent);
+  background-size: 400px 350px;
+  animation: snowfall 12s linear infinite;
+  opacity: .65;
+}
+
+@keyframes snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 100px 700px; }
 }
 
 .section {
-  padding: 100px 10%;
+  padding: 100px 8%;
 }
 
-.section-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 55px;
-  font-weight: 900;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  color: #9293a2;
-  font-size: 14px;
+.section-heading {
   margin-bottom: 40px;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.section-heading small {
+  color: #80d9ff;
+  font-weight: 800;
+  letter-spacing: 4px;
+  font-size: 11px;
 }
 
-.card {
-  background: #14151e;
-  border: 1px solid #292a36;
+.section-heading h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 55px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.news-card {
+  background: #111c31;
+  border: 1px solid rgba(128, 217, 255, .15);
   overflow: hidden;
   transition: .25s;
 }
 
-.card:hover {
+.news-card:hover {
   transform: translateY(-6px);
-  border-color: #7560ff;
+  border-color: #80d9ff;
 }
 
-.card-image {
+.news-image {
   height: 210px;
   background-size: cover;
   background-position: center;
 }
 
-.card-body { padding: 25px; }
+.news-card:nth-child(1) .news-image {
+  background-image: url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80');
+}
 
-.card-body small {
-  color: #8675ff;
+.news-card:nth-child(2) .news-image {
+  background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80');
+}
+
+.news-card:nth-child(3) .news-image {
+  background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');
+}
+
+.news-info {
+  padding: 25px;
+}
+
+.news-info small {
+  color: #80d9ff;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
-.card-body h3 {
+.news-info h3 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 30px;
+  font-size: 27px;
   margin: 12px 0;
 }
 
-.card-body p {
-  color: #999aa8;
+.news-info p {
+  color: #9aacc4;
   font-size: 13px;
   line-height: 1.7;
 }
 
 .features {
-  background: #11121a;
+  background: #0d1528;
 }
 
 .feature-grid {
@@ -204,63 +261,88 @@ h1 span { color: #7864ff; }
 }
 
 .feature {
-  border: 1px solid #292a36;
-  padding: 35px;
-  background: #151620;
+  padding: 35px 28px;
+  background: linear-gradient(145deg, #172641, #0d1528);
+  border: 1px solid rgba(128, 217, 255, .16);
 }
 
-.feature .number {
-  color: #7966ff;
-  font-size: 14px;
-  font-weight: 800;
+.feature .symbol {
+  font-size: 35px;
+  margin-bottom: 20px;
 }
 
 .feature h3 {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 30px;
-  margin: 20px 0 10px;
+  margin-bottom: 12px;
 }
 
 .feature p {
-  color: #999aa8;
-  line-height: 1.7;
+  color: #a6b6ce;
   font-size: 13px;
+  line-height: 1.8;
 }
 
-.community {
+.shop-banner {
   text-align: center;
-  padding: 110px 20px;
-  background: linear-gradient(120deg,#17132e,#10111b,#17132e);
+  padding: 100px 8%;
+  background:
+    linear-gradient(rgba(5, 10, 25, .8), rgba(5, 10, 25, .9)),
+    url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=80');
+  background-size: cover;
+  background-position: center;
 }
 
-.community h2 {
+.shop-banner h2 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 65px;
-  margin-bottom: 15px;
+  font-size: clamp(45px, 8vw, 85px);
+  margin: 15px 0;
 }
 
-.community p {
-  color: #aaaabb;
-  margin-bottom: 30px;
+.shop-banner p {
+  color: #c1d0e4;
+  margin-bottom: 28px;
 }
 
 footer {
-  border-top: 1px solid #292a36;
-  padding: 35px 10%;
+  padding: 35px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #777887;
-  font-size: 12px;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: #050914;
+  border-top: 1px solid rgba(128, 217, 255, .15);
 }
 
-@media(max-width: 750px) {
-  nav { padding: 0 5%; height: 70px; }
-  .links { display: none; }
-  .hero { min-height: 650px; padding-left: 7%; }
-  .cards, .feature-grid { grid-template-columns: 1fr; }
-  .section { padding: 70px 7%; }
-  footer { flex-direction: column; gap: 15px; }
+footer p {
+  color: #8292aa;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  nav {
+    padding: 0 5%;
+    height: 70px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .hero {
+    min-height: 680px;
+    padding: 130px 7% 80px;
+  }
+
+  .news-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 75px 7%;
+  }
 }
 </style>
 </head>
@@ -268,108 +350,111 @@ footer {
 <body>
 
 <nav>
-  <div class="logo">LARP<span>.</span></div>
+  <div class="logo">PROJECT <span>LARP</span></div>
   <div class="links">
     <a href="#home">HOME</a>
     <a href="#news">NEWS</a>
     <a href="#features">FEATURES</a>
-    <a href="#community">COMMUNITY</a>
+    <a href="#shop">SHOP</a>
   </div>
-  <a class="download" href="#download">DOWNLOAD</a>
 </nav>
 
-<section class="hero" id="home">
+<header class="hero" id="home">
+  <div class="snow"></div>
+
   <div class="hero-content">
-    <div class="eyebrow">WELCOME TO THE NEXT ERA</div>
+    <div class="eyebrow">CHAPTER 5 SEASON 2 • WINTER MYTHIC</div>
+
     <h1>PROJECT<br><span>LARP.</span></h1>
+
     <p>
-      Drop in. Gear up. Make your mark.
-      Experience the action with Project LARP.
-      Your next adventure starts here.
+      The next era begins. Discover a world of legendary battles,
+      mythical adventures, and winter celebrations.
+      Your journey to the island starts here.
     </p>
+
     <div class="buttons">
-      <a href="#download" class="download">GET THE LAUNCHER</a>
-      <a href="#news" class="secondary">EXPLORE PROJECT LARP</a>
+      <a href="#features" class="btn">EXPLORE LARP</a>
+      <a href="#news" class="btn secondary">LATEST NEWS</a>
     </div>
   </div>
-</section>
+</header>
 
 <section class="section" id="news">
-  <div class="section-title">LATEST NEWS</div>
-  <div class="subtitle">THE LATEST FROM PROJECT LARP.</div>
+  <div class="section-heading">
+    <small>THE LATEST</small>
+    <h2>WHAT'S HAPPENING</h2>
+  </div>
 
-  <div class="cards">
-    <div class="card">
-      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900')"></div>
-      <div class="card-body">
-        <small>ANNOUNCEMENT</small>
-        <h3>WELCOME TO LARP</h3>
-        <p>Get ready for what's coming. Follow our journey as Project LARP develops.</p>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-image"></div>
+      <div class="news-info">
+        <small>PROJECT LARP</small>
+        <h3>WINTER MYTHIC</h3>
+        <p>A new winter atmosphere arrives with icy landscapes and legendary mythology.</p>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900')"></div>
-      <div class="card-body">
-        <small>DEVELOPMENT</small>
-        <h3>THE EXPERIENCE</h3>
-        <p>Discover what's being built behind the scenes.</p>
+    <div class="news-card">
+      <div class="news-image"></div>
+      <div class="news-info">
+        <small>THE EXPERIENCE</small>
+        <h3>THE ISLAND AWAITS</h3>
+        <p>Prepare for unforgettable adventures and battles across the island.</p>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=900')"></div>
-      <div class="card-body">
+    <div class="news-card">
+      <div class="news-image"></div>
+      <div class="news-info">
         <small>COMMUNITY</small>
-        <h3>JOIN THE COMMUNITY</h3>
-        <p>Stay connected and keep up with all the latest announcements.</p>
+        <h3>JOIN THE MOVEMENT</h3>
+        <p>Become part of the Project LARP community and follow future updates.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section features" id="features">
-  <div class="section-title">YOUR NEXT EXPERIENCE.</div>
-  <div class="subtitle">WHAT PROJECT LARP HAS IN STORE.</div>
+  <div class="section-heading">
+    <small>YOUR NEXT ADVENTURE</small>
+    <h2>THE EXPERIENCE</h2>
+  </div>
 
   <div class="feature-grid">
     <div class="feature">
-      <div class="number">01 / GAMEPLAY</div>
+      <div class="symbol">⚔️</div>
       <h3>BATTLE ROYALE</h3>
-      <p>Jump into the action and experience the island.</p>
+      <p>Drop into the action and experience intense battles with other players.</p>
     </div>
+
     <div class="feature">
-      <div class="number">02 / CUSTOMIZATION</div>
+      <div class="symbol">👕</div>
       <h3>YOUR LOCKER</h3>
-      <p>Show off your style with your favorite cosmetics.</p>
+      <p>Build your identity with outfits, cosmetics, and your favorite looks.</p>
     </div>
+
     <div class="feature">
-      <div class="number">03 / COMMUNITY</div>
+      <div class="symbol">🎮</div>
       <h3>PLAY TOGETHER</h3>
-      <p>Connect with the community and be part of the experience.</p>
+      <p>Team up with friends and make every match memorable.</p>
     </div>
   </div>
 </section>
 
-<section class="community" id="community">
-  <div class="eyebrow">BE PART OF SOMETHING BIGGER</div>
-  <h2>THE COMMUNITY AWAITS.</h2>
-  <p>Stay connected with Project LARP.</p>
-  <a class="download" href="#community">DISCORD COMING SOON</a>
-</section>
-
-<section class="section" id="download">
-  <div class="section-title">READY TO DROP IN?</div>
-  <div class="subtitle">THE PROJECT LARP LAUNCHER.</div>
-  <a class="download" href="#download">LAUNCHER COMING SOON</a>
+<section class="shop-banner" id="shop">
+  <div class="eyebrow">THE WINTER SEASON IS HERE</div>
+  <h2>READY TO DROP IN?</h2>
+  <p>THE PROJECT LARP EXPERIENCE IS JUST GETTING STARTED.</p>
+  <a href="#home" class="btn">BACK TO TOP</a>
 </section>
 
 <footer>
-  <div class="logo">LARP<span>.</span></div>
-  <div>© 2026 PROJECT LARP. ALL RIGHTS RESERVED.</div>
-  <div>UNOFFICIAL COMMUNITY PROJECT</div>
+  <div class="logo">PROJECT <span>LARP</span></div>
+  <p>© 2026 PROJECT LARP. COMMUNITY PROJECT.</p>
+  <p>NOT AFFILIATED WITH EPIC GAMES.</p>
 </footer>
 
 </body>
 </html>
-
