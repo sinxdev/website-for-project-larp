@@ -344,6 +344,71 @@ footer p {
     padding: 75px 7%;
   }
 }
+
+.donate-section {
+  padding: 90px 7%;
+  background: linear-gradient(180deg, #071525, #102b46);
+  text-align: center;
+}
+
+.donate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: 45px auto;
+}
+
+.donate-card {
+  background: linear-gradient(145deg, #173b59, #091a2b);
+  border: 1px solid #4da9df;
+  border-radius: 14px;
+  padding: 30px 20px;
+  transition: 0.25s;
+}
+
+.donate-card:hover {
+  transform: translateY(-8px);
+  border-color: #ffffff;
+  box-shadow: 0 10px 35px #168bd455;
+}
+
+.donate-card h3 {
+  color: #ffffff;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.donate-card p {
+  color: #b8d8ee;
+  min-height: 55px;
+  line-height: 1.5;
+}
+
+.donate-price {
+  color: #65caff;
+  font-size: 30px;
+  font-weight: 900;
+  margin-top: 20px;
+}
+
+.donate-disclaimer {
+  color: #9dbbd0;
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+  .donate-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .donate-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 
@@ -356,6 +421,7 @@ footer p {
     <a href="#news">NEWS</a>
     <a href="#features">FEATURES</a>
     <a href="#shop">SHOP</a>
+    <a href="#donate">DONATE</a>
   </div>
 </nav>
 
@@ -442,7 +508,69 @@ footer p {
     </div>
   </div>
 </section>
+<section class="donate-section" id="donate">
+  <div class="section-heading">
+    <span>SUPPORT PROJECT LARP</span>
+    <h2>DONATE PACKS</h2>
+    <p>Choose a pack and support the project!</p>
+  </div>
 
+  <div class="donate-grid">
+
+    <div class="donate-card">
+      <h3>DEV LOCKER</h3>
+      <p>Everything in the game.</p>
+      <div class="donate-price">$35.00</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>LARP SERIES</h3>
+      <p>Every item released after Chapter 5 Season 2.</p>
+      <div class="donate-price">$30.00</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>COMMON TO LEGENDARY</h3>
+      <p>Every item from Common to Legendary.</p>
+      <div class="donate-price">$25.00</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>FNCS + SWEAT BUNDLE</h3>
+      <p>Every FNCS item and everything in the Sweat Bundle.</p>
+      <div class="donate-price">$15.00</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>GAMING LEGENDS</h3>
+      <p>Every Gaming Legends item and other items.</p>
+      <div class="donate-price">$10.00</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>SWEAT LOCKER</h3>
+      <p>Sweat skins, pickaxes, emotes, wraps and gliders.</p>
+      <div class="donate-price">$6.00</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>STARTER PACK</h3>
+      <p>700 V-Bucks and a name change.</p>
+      <div class="donate-price">$3.00</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>BEGINNER PACK</h3>
+      <p>A few skins and pickaxes to get you started.</p>
+      <div class="donate-price">$1.99</div>
+    </div>
+
+  </div>
+
+  <p class="donate-disclaimer">
+    Prices are subject to change. For locker suggestions, open a ticket in our support server.
+  </p>
+</section>
 <section class="shop-banner" id="shop">
   <div class="eyebrow">THE WINTER SEASON IS HERE</div>
   <h2>READY TO DROP IN?</h2>
