@@ -1,1 +1,375 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT LARP</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090a10;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+nav {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  background: rgba(8,9,15,.95);
+  border-bottom: 1px solid #252631;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.logo span { color: #7560ff; }
+
+.links {
+  display: flex;
+  gap: 35px;
+}
+
+.links a {
+  color: #b9bac7;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.links a:hover { color: white; }
+
+.download {
+  background: #6853f5;
+  color: white;
+  border: 0;
+  padding: 15px 25px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: .2s;
+}
+
+.download:hover {
+  background: #8878ff;
+  transform: translateY(-2px);
+}
+
+.hero {
+  min-height: 750px;
+  display: flex;
+  align-items: center;
+  padding: 140px 10% 80px;
+  background:
+  linear-gradient(90deg, rgba(5,6,13,.95), rgba(5,6,13,.35)),
+  linear-gradient(0deg, #090a10, transparent 35%),
+  url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2200&q=85');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content { max-width: 650px; }
+
+.eyebrow {
+  color: #9484ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(85px, 12vw, 150px);
+  line-height: .82;
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+h1 span { color: #7864ff; }
+
+.hero p {
+  color: #b8b8c5;
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 30px 0;
+  font-size: 15px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.secondary {
+  border: 1px solid #777786;
+  padding: 15px 25px;
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.section {
+  padding: 100px 10%;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 55px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #9293a2;
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #14151e;
+  border: 1px solid #292a36;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #7560ff;
+}
+
+.card-image {
+  height: 210px;
+  background-size: cover;
+  background-position: center;
+}
+
+.card-body { padding: 25px; }
+
+.card-body small {
+  color: #8675ff;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.card-body h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.card-body p {
+  color: #999aa8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.features {
+  background: #11121a;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  border: 1px solid #292a36;
+  padding: 35px;
+  background: #151620;
+}
+
+.feature .number {
+  color: #7966ff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.feature h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  margin: 20px 0 10px;
+}
+
+.feature p {
+  color: #999aa8;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.community {
+  text-align: center;
+  padding: 110px 20px;
+  background: linear-gradient(120deg,#17132e,#10111b,#17132e);
+}
+
+.community h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.community p {
+  color: #aaaabb;
+  margin-bottom: 30px;
+}
+
+footer {
+  border-top: 1px solid #292a36;
+  padding: 35px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777887;
+  font-size: 12px;
+}
+
+@media(max-width: 750px) {
+  nav { padding: 0 5%; height: 70px; }
+  .links { display: none; }
+  .hero { min-height: 650px; padding-left: 7%; }
+  .cards, .feature-grid { grid-template-columns: 1fr; }
+  .section { padding: 70px 7%; }
+  footer { flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">LARP<span>.</span></div>
+  <div class="links">
+    <a href="#home">HOME</a>
+    <a href="#news">NEWS</a>
+    <a href="#features">FEATURES</a>
+    <a href="#community">COMMUNITY</a>
+  </div>
+  <a class="download" href="#download">DOWNLOAD</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO THE NEXT ERA</div>
+    <h1>PROJECT<br><span>LARP.</span></h1>
+    <p>
+      Drop in. Gear up. Make your mark.
+      Experience the action with Project LARP.
+      Your next adventure starts here.
+    </p>
+    <div class="buttons">
+      <a href="#download" class="download">GET THE LAUNCHER</a>
+      <a href="#news" class="secondary">EXPLORE PROJECT LARP</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="news">
+  <div class="section-title">LATEST NEWS</div>
+  <div class="subtitle">THE LATEST FROM PROJECT LARP.</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900')"></div>
+      <div class="card-body">
+        <small>ANNOUNCEMENT</small>
+        <h3>WELCOME TO LARP</h3>
+        <p>Get ready for what's coming. Follow our journey as Project LARP develops.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900')"></div>
+      <div class="card-body">
+        <small>DEVELOPMENT</small>
+        <h3>THE EXPERIENCE</h3>
+        <p>Discover what's being built behind the scenes.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=900')"></div>
+      <div class="card-body">
+        <small>COMMUNITY</small>
+        <h3>JOIN THE COMMUNITY</h3>
+        <p>Stay connected and keep up with all the latest announcements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section features" id="features">
+  <div class="section-title">YOUR NEXT EXPERIENCE.</div>
+  <div class="subtitle">WHAT PROJECT LARP HAS IN STORE.</div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="number">01 / GAMEPLAY</div>
+      <h3>BATTLE ROYALE</h3>
+      <p>Jump into the action and experience the island.</p>
+    </div>
+    <div class="feature">
+      <div class="number">02 / CUSTOMIZATION</div>
+      <h3>YOUR LOCKER</h3>
+      <p>Show off your style with your favorite cosmetics.</p>
+    </div>
+    <div class="feature">
+      <div class="number">03 / COMMUNITY</div>
+      <h3>PLAY TOGETHER</h3>
+      <p>Connect with the community and be part of the experience.</p>
+    </div>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="eyebrow">BE PART OF SOMETHING BIGGER</div>
+  <h2>THE COMMUNITY AWAITS.</h2>
+  <p>Stay connected with Project LARP.</p>
+  <a class="download" href="#community">DISCORD COMING SOON</a>
+</section>
+
+<section class="section" id="download">
+  <div class="section-title">READY TO DROP IN?</div>
+  <div class="subtitle">THE PROJECT LARP LAUNCHER.</div>
+  <a class="download" href="#download">LAUNCHER COMING SOON</a>
+</section>
+
+<footer>
+  <div class="logo">LARP<span>.</span></div>
+  <div>© 2026 PROJECT LARP. ALL RIGHTS RESERVED.</div>
+  <div>UNOFFICIAL COMMUNITY PROJECT</div>
+</footer>
+
+</body>
+</html>
+
